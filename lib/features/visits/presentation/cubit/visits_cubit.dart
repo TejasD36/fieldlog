@@ -9,7 +9,7 @@ import 'visits_state.dart';
 
 class VisitsCubit extends Cubit<VisitsState> {
   VisitsCubit(this.repository, this.syncCoordinator, this.connectivity)
-      : super(const VisitsState()) {
+      : super(VisitsState.initial()) {
     _connectivitySubscription = connectivity.isOnline.listen((online) {
       if (online) sync();
     });
@@ -22,18 +22,36 @@ class VisitsCubit extends Cubit<VisitsState> {
 
   Future<void> load() async {
     await syncCoordinator.recover();
-    emit(state.copyWith(visits: repository.getToday(), isLoading: false));
+    emit(state.copyWith(allVisits: repository.getAll(), isLoading: false));
   }
 
   Future<void> refresh() async {
-    emit(state.copyWith(visits: repository.getToday()));
+    emit(state.copyWith(allVisits: repository.getAll()));
+  }
+
+  void setSelectedDate(DateTime date) {
+    emit(state.copyWith(
+      selectedDate: DateTime(date.year, date.month, date.day),
+    ));
+  }
+
+  void resetToToday() {
+    setSelectedDate(DateTime.now());
+  }
+
+  void setSearchQuery(String query) {
+    emit(state.copyWith(searchQuery: query));
+  }
+
+  void setOutcomeFilter(String? outcome) {
+    emit(state.copyWith(selectedOutcome: outcome));
   }
 
   Future<void> sync() async {
     if (state.isSyncing || syncCoordinator.isRunning) return;
     emit(state.copyWith(isSyncing: true, clearError: true));
     await syncCoordinator.syncPendingVisits();
-    emit(state.copyWith(visits: repository.getToday(), isSyncing: false));
+    emit(state.copyWith(allVisits: repository.getAll(), isSyncing: false));
   }
 
   @override

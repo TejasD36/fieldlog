@@ -25,19 +25,23 @@ class FieldLogApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-            create: (_) => VisitsCubit(repository, coordinator, connectivity)),
-        BlocProvider(create: (_) => LogVisitCubit(repository)),
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'FieldLog',
-        theme: fieldLogTheme(Brightness.light),
-        darkTheme: fieldLogTheme(Brightness.dark),
-        themeMode: ThemeMode.system,
-        home: const TodayVisitsPage(),
+    return RepositoryProvider<FakeRemoteVisitSource>.value(
+      value: remote,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+              create: (_) =>
+                  VisitsCubit(repository, coordinator, connectivity)),
+          BlocProvider(create: (_) => LogVisitCubit(repository)),
+        ],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'FieldLog',
+          theme: fieldLogTheme(Brightness.light),
+          darkTheme: fieldLogTheme(Brightness.dark),
+          themeMode: ThemeMode.system,
+          home: const TodayVisitsPage(),
+        ),
       ),
     );
   }

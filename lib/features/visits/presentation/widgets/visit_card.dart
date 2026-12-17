@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/visit.dart';
+import '../../../../core/date/date_label.dart';
 import 'sync_status_chip.dart';
 
 class VisitCard extends StatelessWidget {
-  const VisitCard({super.key, required this.visit});
+  const VisitCard({super.key, required this.visit, this.onRetry});
 
   final Visit visit;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class VisitCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                SyncStatusChip(status: visit.syncStatus),
+                SyncStatusChip(status: visit.syncStatus, onRetry: onRetry),
               ],
             ),
             const SizedBox(height: 10),
@@ -44,7 +46,8 @@ class VisitCard extends StatelessWidget {
                 Text(visit.outcome,
                     style: TextStyle(
                         color: Theme.of(context).colorScheme.primary)),
-                Text('• $time', style: Theme.of(context).textTheme.bodySmall),
+                Text('• ${dateLabel(visit.visitedAt)} • $time',
+                    style: Theme.of(context).textTheme.bodySmall),
               ],
             ),
             if (visit.note.isNotEmpty) ...[
