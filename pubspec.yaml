@@ -1,0 +1,26 @@
+name: fieldlog
+description: Offline-first field visit logging application.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  connectivity_plus: ^6.1.4
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^8.1.6
+  hive_ce: ^2.10.1
+  hive_ce_flutter: ^2.2.0
+  uuid: ^4.5.1
+
+dev_dependencies:
+  bloc_test: ^9.1.7
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
